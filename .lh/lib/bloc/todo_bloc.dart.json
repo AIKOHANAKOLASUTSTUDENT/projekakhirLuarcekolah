@@ -1,0 +1,22 @@
+{
+    "sourceFile": "lib/bloc/todo_bloc.dart",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759491914124,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759493487503,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,16 +1,15 @@\n import 'package:flutter_bloc/flutter_bloc.dart';\r\n import 'todo_event.dart';\r\n import 'todo_state.dart';\r\n-import '../firebase_service/notification_service.dart'; // ✅ import NotificationService\r\n+import '../firebase_service/notification_service.dart'; //\r\n \r\n class TodoBloc extends Bloc<TodoEvent, TodoState> {\r\n   TodoBloc() : super(TodoState(notes: [])) {\r\n     on<AddNote>((event, emit) async {\r\n       final updatedNotes = List<Map<String, String>>.from(state.notes)\r\n         ..add({'title': event.title, 'content': event.content});\r\n \r\n-      // ✅ munculkan notif lokal setelah catatan ditambahkan\r\n       await NotificationService.showLocalNotification(\r\n         \"Catatan Baru\",\r\n         \"Catatan '${event.title}' berhasil ditambahkan!\",\r\n       );\r\n"
+                }
+            ],
+            "date": 1759491914124,
+            "name": "Commit-0",
+            "content": "import 'package:flutter_bloc/flutter_bloc.dart';\r\nimport 'todo_event.dart';\r\nimport 'todo_state.dart';\r\nimport '../firebase_service/notification_service.dart'; // ✅ import NotificationService\r\n\r\nclass TodoBloc extends Bloc<TodoEvent, TodoState> {\r\n  TodoBloc() : super(TodoState(notes: [])) {\r\n    on<AddNote>((event, emit) async {\r\n      final updatedNotes = List<Map<String, String>>.from(state.notes)\r\n        ..add({'title': event.title, 'content': event.content});\r\n\r\n      // ✅ munculkan notif lokal setelah catatan ditambahkan\r\n      await NotificationService.showLocalNotification(\r\n        \"Catatan Baru\",\r\n        \"Catatan '${event.title}' berhasil ditambahkan!\",\r\n      );\r\n\r\n      emit(state.copyWith(notes: updatedNotes));\r\n    });\r\n\r\n    on<DeleteNote>((event, emit) {\r\n      final updatedNotes = List<Map<String, String>>.from(state.notes);\r\n      if (event.index >= 0 && event.index < updatedNotes.length) {\r\n        updatedNotes.removeAt(event.index);\r\n        emit(state.copyWith(notes: updatedNotes));\r\n      }\r\n    });\r\n  }\r\n}\r\n"
+        }
+    ]
+}

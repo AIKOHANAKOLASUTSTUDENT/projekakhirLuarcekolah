@@ -1,0 +1,22 @@
+{
+    "sourceFile": "lib/firebase_service/auth_service.dart",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759490356811,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759490906129,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,33 @@\n+import 'package:firebase_auth/firebase_auth.dart';\r\n+\r\n+class AuthService {\r\n+  final FirebaseAuth _auth;\r\n+\r\n+  // constructor normal\r\n+  AuthService() : _auth = FirebaseAuth.instance;\r\n+\r\n+  // constructor untuk testing (pakai mock)\r\n+  AuthService.test(this._auth);\r\n+\r\n+  Future<User?> signIn(String email, String password) async {\r\n+    final result = await _auth.signInWithEmailAndPassword(\r\n+      email: email,\r\n+      password: password,\r\n+    );\r\n+    return result.user;\r\n+  }\r\n+\r\n+  Future<User?> signUp(String email, String password) async {\r\n+    final result = await _auth.createUserWithEmailAndPassword(\r\n+      email: email,\r\n+      password: password,\r\n+    );\r\n+    return result.user;\r\n+  }\r\n+\r\n+  Future<void> signOut() async {\r\n+    await _auth.signOut();\r\n+  }\r\n+\r\n+  User? get currentUser => _auth.currentUser;\r\n+}\r\n"
+                }
+            ],
+            "date": 1759490356811,
+            "name": "Commit-0",
+            "content": "import 'package:firebase_auth/firebase_auth.dart';\r\n\r\nclass AuthService {\r\n  final FirebaseAuth _auth;\r\n\r\n  AuthService() : _auth = FirebaseAuth.instance;\r\n\r\n  // constructor khusus untuk unit test\r\n  AuthService.test(this._auth);\r\n\r\n  Future<User?> signIn(String email, String password) async {\r\n    final result = await _auth.signInWithEmailAndPassword(\r\n      email: email,\r\n      password: password,\r\n    );\r\n    return result.user;\r\n  }\r\n\r\n  Future<User?> signUp(String email, String password) async {\r\n    final result = await _auth.createUserWithEmailAndPassword(\r\n      email: email,\r\n      password: password,\r\n    );\r\n    return result.user;\r\n  }\r\n\r\n  Future<void> signOut() async {\r\n    await _auth.signOut();\r\n  }\r\n\r\n  User? get currentUser => _auth.currentUser;\r\n}\r\n"
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "sourceFile": "android/app/src/main/kotlin/com/animatedpagerouter/MainActivity.kt",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759240122422,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759240154324,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,5 +1,5 @@\n-package com.example.animatedpagerouter\r\n+package com.animatedpagerouter\r\n \r\n import io.flutter.embedding.android.FlutterActivity\r\n \r\n class MainActivity : FlutterActivity()\r\n"
+                }
+            ],
+            "date": 1759240122422,
+            "name": "Commit-0",
+            "content": "package com.example.animatedpagerouter\r\n\r\nimport io.flutter.embedding.android.FlutterActivity\r\n\r\nclass MainActivity : FlutterActivity()\r\n"
+        }
+    ]
+}

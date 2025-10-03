@@ -1,0 +1,18 @@
+{
+    "sourceFile": "lib/firebase_service/realtime_service.dart",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1758728923547,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1758728923547,
+            "name": "Commit-0",
+            "content": "import 'package:firebase_auth/firebase_auth.dart';\r\nimport 'package:firebase_database/firebase_database.dart';\r\n\r\nclass RealtimeService {\r\n  final DatabaseReference dbRef = FirebaseDatabase.instance.ref(\"notes\");\r\n  final FirebaseAuth _auth = FirebaseAuth.instance;\r\n\r\n  /// Tambah catatan baru\r\n  Future<void> addNote(String title, String content) async {\r\n    final user = _auth.currentUser!;\r\n    final newNote = dbRef.push();\r\n    await newNote.set({\r\n      'title': title,\r\n      'Content': content,\r\n      'userId': user.uid,\r\n    });\r\n  }\r\n\r\n  /// Ambil catatan realtime sesuai user\r\n  Stream<DatabaseEvent> getNotes() {\r\n    final user = _auth.currentUser!;\r\n    return dbRef.orderByChild('userId').equalTo(user.uid).onValue;\r\n  }\r\n\r\n  /// Hapus catatan\r\n  Future<void> deleteNote(String noteId) async {\r\n    await dbRef.child(noteId).remove();\r\n  }\r\n}\r\n"
+        }
+    ]
+}

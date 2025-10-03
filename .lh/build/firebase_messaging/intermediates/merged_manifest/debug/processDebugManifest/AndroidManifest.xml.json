@@ -1,0 +1,22 @@
+{
+    "sourceFile": "build/firebase_messaging/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759492258797,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759492346074,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,8 +7,9 @@\n     <uses-permission android:name=\"android.permission.INTERNET\" />\r\n     <uses-permission android:name=\"android.permission.WAKE_LOCK\" />\r\n     <uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />\r\n     <!-- Permissions options for the `notification` group -->\r\n+    <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />\r\n \r\n     <application>\r\n         <service\r\n             android:name=\"io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingBackgroundService\"\r\n"
+                }
+            ],
+            "date": 1759492258797,
+            "name": "Commit-0",
+            "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    package=\"io.flutter.plugins.firebase.messaging\" >\r\n\r\n    <uses-sdk android:minSdkVersion=\"19\" />\r\n\r\n    <uses-permission android:name=\"android.permission.INTERNET\" />\r\n    <uses-permission android:name=\"android.permission.WAKE_LOCK\" />\r\n    <uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />\r\n    <!-- Permissions options for the `notification` group -->\r\n\r\n    <application>\r\n        <service\r\n            android:name=\"io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingBackgroundService\"\r\n            android:exported=\"false\"\r\n            android:permission=\"android.permission.BIND_JOB_SERVICE\" />\r\n        <service\r\n            android:name=\"io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingService\"\r\n            android:exported=\"false\" >\r\n            <intent-filter>\r\n                <action android:name=\"com.google.firebase.MESSAGING_EVENT\" />\r\n            </intent-filter>\r\n        </service>\r\n\r\n        <receiver\r\n            android:name=\"io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingReceiver\"\r\n            android:exported=\"true\"\r\n            android:permission=\"com.google.android.c2dm.permission.SEND\" >\r\n            <intent-filter>\r\n                <action android:name=\"com.google.android.c2dm.intent.RECEIVE\" />\r\n            </intent-filter>\r\n        </receiver>\r\n\r\n        <service android:name=\"com.google.firebase.components.ComponentDiscoveryService\" >\r\n            <meta-data\r\n                android:name=\"com.google.firebase.components:io.flutter.plugins.firebase.messaging.FlutterFirebaseAppRegistrar\"\r\n                android:value=\"com.google.firebase.components.ComponentRegistrar\" />\r\n        </service>\r\n\r\n        <provider\r\n            android:name=\"io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingInitProvider\"\r\n            android:authorities=\"${applicationId}.flutterfirebasemessaginginitprovider\"\r\n            android:exported=\"false\"\r\n            android:initOrder=\"99\" /> <!-- Firebase = 100, using 99 to run after Firebase initialises (highest first) -->\r\n    </application>\r\n\r\n</manifest>"
+        }
+    ]
+}

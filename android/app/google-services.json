@@ -1,0 +1,83 @@
+{
+  "project_info": {
+    "project_number": "622244923525",
+    "firebase_url": "https://tugas9-flut-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "tugas9-flut",
+    "storage_bucket": "tugas9-flut.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:622244923525:android:871fb9d2f84078090f01ec",
+        "android_client_info": {
+          "package_name": "com.aiko"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "622244923525-8d95r0tu0n3l3evn0b0nlb7hrnfu63i6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAi1fdDBpAH4ZwUFcMCk14jd2y8uF3X5iY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "622244923525-8d95r0tu0n3l3evn0b0nlb7hrnfu63i6.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "622244923525-ihnsmebs8mpnprl6lvms0ni4ochfadj1.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.animatedpagerouter"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:622244923525:android:e7b817ddfe69352e0f01ec",
+        "android_client_info": {
+          "package_name": "com.example.animatedpagerouter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "622244923525-8d95r0tu0n3l3evn0b0nlb7hrnfu63i6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAi1fdDBpAH4ZwUFcMCk14jd2y8uF3X5iY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "622244923525-8d95r0tu0n3l3evn0b0nlb7hrnfu63i6.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "622244923525-ihnsmebs8mpnprl6lvms0ni4ochfadj1.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.animatedpagerouter"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

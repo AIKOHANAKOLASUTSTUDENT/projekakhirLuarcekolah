@@ -1,0 +1,26 @@
+{
+    "sourceFile": "lib/main.dart",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1758355184676,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1758885863242,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,14 +1,24 @@\n import 'package:flutter/material.dart';\r\n import 'package:flutter_bloc/flutter_bloc.dart';\r\n+import 'package:firebase_core/firebase_core.dart';\r\n import 'bloc/todo_bloc.dart';\r\n import 'bloc/theme_cubit.dart';\r\n import 'pages/catatan/home_page.dart';\r\n import 'pages/catatan/edit_page.dart';\r\n import 'pages/catatan/content_page.dart';\r\n-import 'pages/login/loginpage.dart'; // Tambahkan import ini\r\n+import 'pages/login/loginpage.dart';\r\n \r\n-void main() {\r\n+// Tambahkan import notification_service\r\n+import 'firebase_service/notification_service.dart';\r\n+\r\n+void main() async {\r\n+  WidgetsFlutterBinding.ensureInitialized();\r\n+  await Firebase.initializeApp();\r\n+\r\n+  // Inisialisasi NotificationService setelah Firebase init\r\n+  await NotificationService.init();\r\n+\r\n   runApp(\r\n     MultiBlocProvider(\r\n       providers: [\r\n         BlocProvider(create: (_) => TodoBloc()),\r\n"
+                },
+                {
+                    "date": 1758886577428,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,10 +6,8 @@\n import 'pages/catatan/home_page.dart';\r\n import 'pages/catatan/edit_page.dart';\r\n import 'pages/catatan/content_page.dart';\r\n import 'pages/login/loginpage.dart';\r\n-\r\n-// Tambahkan import notification_service\r\n import 'firebase_service/notification_service.dart';\r\n \r\n void main() async {\r\n   WidgetsFlutterBinding.ensureInitialized();\r\n"
+                }
+            ],
+            "date": 1758355184676,
+            "name": "Commit-0",
+            "content": "import 'package:flutter/material.dart';\r\nimport 'package:flutter_bloc/flutter_bloc.dart';\r\nimport 'bloc/todo_bloc.dart';\r\nimport 'bloc/theme_cubit.dart';\r\nimport 'pages/catatan/home_page.dart';\r\nimport 'pages/catatan/edit_page.dart';\r\nimport 'pages/catatan/content_page.dart';\r\nimport 'pages/login/loginpage.dart'; // Tambahkan import ini\r\n\r\nvoid main() {\r\n  runApp(\r\n    MultiBlocProvider(\r\n      providers: [\r\n        BlocProvider(create: (_) => TodoBloc()),\r\n        BlocProvider(create: (_) => ThemeCubit()),\r\n      ],\r\n      child: const MyApp(),\r\n    ),\r\n  );\r\n}\r\n\r\nclass MyApp extends StatelessWidget {\r\n  const MyApp({super.key});\r\n\r\n  @override\r\n  Widget build(BuildContext context) {\r\n    return BlocBuilder<ThemeCubit, ThemeData>(\r\n      builder: (context, theme) {\r\n        return MaterialApp(\r\n          theme: theme,\r\n          initialRoute: '/login', // Awali dengan halaman login\r\n          routes: {\r\n            '/login': (context) => LoginPage(), // Halaman login\r\n            '/home': (context) => const HomePage(), // Halaman catatan\r\n            '/edit': (context) => const EditPage(),\r\n            '/content': (context) {\r\n              final args =\r\n                  ModalRoute.of(context)!.settings.arguments\r\n                      as Map<String, dynamic>;\r\n              return ContentPage(\r\n                title: args['title'] ?? '',\r\n                content: args['content'] ?? '',\r\n              );\r\n            },\r\n          },\r\n        );\r\n      },\r\n    );\r\n  }\r\n}\r\n"
+        }
+    ]
+}

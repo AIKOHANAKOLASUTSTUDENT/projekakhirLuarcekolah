@@ -1,0 +1,22 @@
+{
+    "sourceFile": "test/bloc/todo_bloc_test.dart",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759490366409,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759490541658,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,19 +8,20 @@\n   group('TodoBloc Test', () {\r\n     blocTest<TodoBloc, TodoState>(\r\n       'AddNote should add a new note',\r\n       build: () => TodoBloc(),\r\n-      act: (bloc) =>\r\n-          bloc.add(AddNote(title: 'Test Title', content: 'Test Content')),\r\n+      act: (bloc) => bloc.add(\r\n+        AddNote(title: 'Test Title', content: 'Test Content'),\r\n+      ),\r\n       expect: () => [\r\n         TodoState(\r\n           notes: [\r\n             {'title': 'Test Title', 'content': 'Test Content'},\r\n           ],\r\n         ),\r\n       ],\r\n       verify: (bloc) {\r\n-        print(\"✅ AddNote test passed. Notes: ${bloc.state.notes}\");\r\n+        print('[TEST] ✅ AddNote passed → Notes: ${bloc.state.notes}');\r\n       },\r\n     );\r\n \r\n     blocTest<TodoBloc, TodoState>(\r\n@@ -40,24 +41,14 @@\n           ],\r\n         ),\r\n       ],\r\n       verify: (bloc) {\r\n-        print(\"✅ DeleteNote test passed. Remaining Notes: ${bloc.state.notes}\");\r\n+        print('[TEST] ✅ DeleteNote passed → Remaining Notes: ${bloc.state.notes}');\r\n       },\r\n     );\r\n \r\n     blocTest<TodoBloc, TodoState>(\r\n       'DeleteNote with invalid index should not change state',\r\n       build: () => TodoBloc(),\r\n       seed: () => TodoState(\r\n         notes: [\r\n-          {'title': 'Only Note', 'content': 'Some Content'},\r\n-        ],\r\n-      ),\r\n-      act: (bloc) => bloc.add(DeleteNote(5)), // invalid index\r\n-      expect: () => [],\r\n-      verify: (bloc) {\r\n-        print(\"⚠️ DeleteNote invalid index test passed (state unchanged).\");\r\n-      },\r\n-    );\r\n-  });\r\n-}\r\n+          {'title': 'Only Note'\r\n"
+                }
+            ],
+            "date": 1759490366409,
+            "name": "Commit-0",
+            "content": "import 'package:flutter_test/flutter_test.dart';\r\nimport 'package:bloc_test/bloc_test.dart';\r\nimport 'package:your_project_name/bloc/todo_bloc.dart';\r\nimport 'package:your_project_name/bloc/todo_event.dart';\r\nimport 'package:your_project_name/bloc/todo_state.dart';\r\n\r\nvoid main() {\r\n  group('TodoBloc Test', () {\r\n    blocTest<TodoBloc, TodoState>(\r\n      'AddNote should add a new note',\r\n      build: () => TodoBloc(),\r\n      act: (bloc) =>\r\n          bloc.add(AddNote(title: 'Test Title', content: 'Test Content')),\r\n      expect: () => [\r\n        TodoState(\r\n          notes: [\r\n            {'title': 'Test Title', 'content': 'Test Content'},\r\n          ],\r\n        ),\r\n      ],\r\n      verify: (bloc) {\r\n        print(\"✅ AddNote test passed. Notes: ${bloc.state.notes}\");\r\n      },\r\n    );\r\n\r\n    blocTest<TodoBloc, TodoState>(\r\n      'DeleteNote should remove a note by index',\r\n      build: () => TodoBloc(),\r\n      seed: () => TodoState(\r\n        notes: [\r\n          {'title': 'Title 1', 'content': 'Content 1'},\r\n          {'title': 'Title 2', 'content': 'Content 2'},\r\n        ],\r\n      ),\r\n      act: (bloc) => bloc.add(DeleteNote(0)),\r\n      expect: () => [\r\n        TodoState(\r\n          notes: [\r\n            {'title': 'Title 2', 'content': 'Content 2'},\r\n          ],\r\n        ),\r\n      ],\r\n      verify: (bloc) {\r\n        print(\"✅ DeleteNote test passed. Remaining Notes: ${bloc.state.notes}\");\r\n      },\r\n    );\r\n\r\n    blocTest<TodoBloc, TodoState>(\r\n      'DeleteNote with invalid index should not change state',\r\n      build: () => TodoBloc(),\r\n      seed: () => TodoState(\r\n        notes: [\r\n          {'title': 'Only Note', 'content': 'Some Content'},\r\n        ],\r\n      ),\r\n      act: (bloc) => bloc.add(DeleteNote(5)), // invalid index\r\n      expect: () => [],\r\n      verify: (bloc) {\r\n        print(\"⚠️ DeleteNote invalid index test passed (state unchanged).\");\r\n      },\r\n    );\r\n  });\r\n}\r\n"
+        }
+    ]
+}
